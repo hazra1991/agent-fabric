@@ -1,0 +1,122 @@
+-> breakpoint()
+(Pdb) c
+This is A normal span=============================================
+
+{
+    "name": "db_query",
+    "context": {
+        "trace_id": "0xfa5f4e5915575785b27bbb3f4b1e29a8",
+        "span_id": "0x146d16d10dc60db3",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xd73a74fa5f51c7df",
+    "start_time": "2025-08-24T18:26:28.179889Z",
+    "end_time": "2025-08-24T18:26:28.180541Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "langfuse.observation.input": "{\"sql\": \"SELECT * FROM users WHERE active=1\"}",
+        "langfuse.observation.output": "{\"rows\": 42}",
+        "langfuse.observation.metadata.db": "users",
+        "langfuse.observation.type": "span",
+        "langfuse.observation.level": "INFO",
+        "langfuse.observation.status_message": "Fetched 42 active users",
+        "langfuse.observation.metadata.my_new_metric": "Somevalue"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.36.0",
+            "service.name": "unknown_service"
+        },
+        "schema_url": ""
+    }
+}
+> /home/abhishek/workspace/agent_fabric/testing_main.py(50)<module>()
+-> breakpoint()
+(Pdb) c
+This is Generation Example=============================================
+
+{
+    "name": "llm_answer",
+    "context": {
+        "trace_id": "0xfa5f4e5915575785b27bbb3f4b1e29a8",
+        "span_id": "0xa37d33a889de4110",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": "0xd73a74fa5f51c7df",
+    "start_time": "2025-08-24T18:26:35.394530Z",
+    "end_time": "2025-08-24T18:26:35.395176Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "langfuse.observation.input": "What is earth?",
+        "langfuse.observation.model.name": "gpt-4",
+        "langfuse.observation.output": "earth is a planet.",
+        "langfuse.observation.usage_details": "{\"completion_tokens\": 28}",
+        "langfuse.observation.metadata.agent": "fake-custome-agent",
+        "langfuse.observation.metadata.custome.my.value": 12345,
+        "langfuse.observation.type": "generation",
+        "langfuse.observation.cost_details": "{\"input_cost\": 0.00024, \"output_cost\": 0.00056}"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.36.0",
+            "service.name": "unknown_service"
+        },
+        "schema_url": ""
+    }
+}
+This is root-span completed=============================================
+
+{
+    "name": "root_pipeline",
+    "context": {
+        "trace_id": "0xfa5f4e5915575785b27bbb3f4b1e29a8",
+        "span_id": "0xd73a74fa5f51c7df",
+        "trace_state": "[]"
+    },
+    "kind": "SpanKind.INTERNAL",
+    "parent_id": null,
+    "start_time": "2025-08-24T18:26:28.179384Z",
+    "end_time": "2025-08-24T18:26:35.396454Z",
+    "status": {
+        "status_code": "UNSET"
+    },
+    "attributes": {
+        "langfuse.observation.input": "{\"intent\": \"user_asks_question\"}",
+        "user.id": "user_123",
+        "session.id": "sess_abc",
+        "langfuse.trace.tags": [
+            "demo",
+            "pipeline",
+            "v3"
+        ],
+        "langfuse.observation.metadata.pipeline_version": "0.1",
+        "langfuse.observation.metadata.team": "aget-team",
+        "langfuse.observation.type": "span",
+        "langfuse.observation.level": "INFO"
+    },
+    "events": [],
+    "links": [],
+    "resource": {
+        "attributes": {
+            "telemetry.sdk.language": "python",
+            "telemetry.sdk.name": "opentelemetry",
+            "telemetry.sdk.version": "1.36.0",
+            "service.name": "unknown_service"
+        },
+        "schema_url": ""
+    }
+}
